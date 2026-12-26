@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Activity,
+  CalendarDays,
   ChevronDown,
   ChevronRight,
   Component,
@@ -44,6 +45,7 @@ const iconMap: Record<NavItem["icon"], React.ComponentType<{ className?: string 
   Users,
   ShieldCheck,
   Activity,
+  CalendarDays,
   Settings,
   Component,
   Files,
@@ -154,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div>
         {/* Brand Header */}
         <div className="flex h-16 items-center justify-between border-b border-slate-200 dark:border-slate-800 px-4">
-          <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
+          <Link href={user.role.slug === "student" ? "/student" : user.role.slug === "tutor" ? "/tutor" : "/dashboard"} className="flex items-center gap-2.5 overflow-hidden">
             <AppLogo name={settings.site_name} size="md" />
             {!collapsed && (
               <div className="min-w-0">

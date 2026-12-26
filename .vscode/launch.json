@@ -41,14 +41,13 @@
             "request": "launch",
             "url": "http://localhost:55010",
             "webRoot": "${workspaceFolder}/apps/frontend",
-            "preLaunchTask": "Frontend: Next.js dev server"
+            "preLaunchTask": "Full Stack: Wait for servers"
         }
     ],
     "compounds": [
         {
             "name": "Full Stack (BE + FE + Browser)",
             "configurations": [
-                "Backend: Express API",
                 "Launch Chrome (localhost:55010)"
             ],
             "stopAll": true

@@ -2,12 +2,50 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Build shared package",
+            "type": "process",
+            "command": "npm.cmd",
+            "args": [
+                "run",
+                "build",
+                "--workspace=@app/shared"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Backend: Express API dev server",
+            "type": "process",
+            "command": "npm.cmd",
+            "args": [
+                "run",
+                "dev",
+                "--workspace=@app/backend"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "backend-dev",
+                "pattern": [{ "regexp": ".*" }],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*",
+                    "endsPattern": ".*Backend API running on http://localhost:55009/api.*"
+                }
+            }
+        },
+        {
             "label": "Frontend: Next.js dev server",
             "type": "process",
             "command": "npm.cmd",
             "args": [
                 "run",
-                "dev:frontend"
+                "dev",
+                "--workspace=@app/frontend"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -26,6 +64,16 @@
                     "endsPattern": ".*Ready in.*"
                 }
             }
+        },
+        {
+            "label": "Full Stack: Wait for servers",
+            "dependsOn": [
+                "Build shared package",
+                "Backend: Express API dev server",
+                "Frontend: Next.js dev server"
+            ],
+            "dependsOrder": "sequence",
+            "problemMatcher": []
         }
     ]
 }

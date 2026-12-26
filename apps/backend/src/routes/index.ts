@@ -11,6 +11,8 @@ import { settingsRouter } from "./settings.routes";
 import { usersRouter } from "./users.routes";
 import { bimbelRouter } from "./bimbel.routes";
 import { attendanceRouter } from "./attendance.routes";
+import { studentPortalRouter } from "./student-portal.routes";
+import { tutorPortalRouter } from "./tutor-portal.routes";
 
 export const apiRouter = Router();
 
@@ -26,3 +28,5 @@ apiRouter.use("/settings", settingsRouter);
 apiRouter.use("/audit-logs", auditLogsRouter);
 apiRouter.use("/bimbel", bimbelRouter);
 apiRouter.use("/bimbel/attendance", attendanceRouter);
+apiRouter.use("/student-portal", studentPortalRouter);
+apiRouter.use("/tutor-portal", tutorPortalRouter);

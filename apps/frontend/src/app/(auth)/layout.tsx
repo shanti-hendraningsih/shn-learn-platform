@@ -30,8 +30,8 @@ export default function AuthLayout({
   useEffect(() => {
     const token = getAccessToken();
     if (token) {
-      apiFetch("/auth/me")
-        .then(() => router.replace("/dashboard"))
+      apiFetch<{ user: { role: { slug: string } } }>("/auth/me")
+        .then((res) => router.replace(res.user.role.slug === "student" ? "/student" : res.user.role.slug === "tutor" ? "/tutor" : "/dashboard"))
         .catch(() => {
           // invalid token already cleared by apiFetch
         });

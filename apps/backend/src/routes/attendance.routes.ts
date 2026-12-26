@@ -112,26 +112,28 @@ attendanceRouter.put(
       });
     }
 
-    const enrollmentCount = await prisma.enrollment.count({
+    const enrollments = await prisma.enrollment.findMany({
       where: {
         classId,
         status: "ACTIVE",
         studentId: { in: [...cleaned.keys()] },
         student: { status: "ACTIVE" },
       },
+      select: { id: true, studentId: true },
     });
-    if (enrollmentCount !== cleaned.size) {
+    if (enrollments.length !== cleaned.size) {
       res.status(400).json({ error: "Semua siswa harus terdaftar aktif pada kelas yang dipilih." });
       return;
     }
 
     const records = [...cleaned.values()];
+    const enrollmentIdByStudentId = new Map(enrollments.map((item) => [item.studentId, item.id]));
     await prisma.$transaction(
       records.map((record) =>
         prisma.attendance.upsert({
           where: { classId_studentId_date: { classId, studentId: record.studentId, date } },
-          create: { ...record, classId, date, markedById: req.user!.id },
-          update: { status: record.status, notes: record.notes, markedById: req.user!.id },
+          create: { ...record, classId, date, enrollmentId: enrollmentIdByStudentId.get(record.studentId), markedById: req.user!.id },
+          update: { status: record.status, notes: record.notes, enrollmentId: enrollmentIdByStudentId.get(record.studentId), markedById: req.user!.id },
         })
       )
     );

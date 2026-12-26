@@ -10,7 +10,8 @@ export interface NavItem {
     | "Settings"
     | "Component"
     | "Files"
-    | "UserCog";
+    | "UserCog"
+    | "CalendarDays";
   permission?: string;
   badge?: string;
   hidden?: boolean;
@@ -24,6 +25,20 @@ export interface NavGroup {
 
 export const NAVIGATION_GROUPS: NavGroup[] = [
   {
+    label: "Belajar Saya",
+    href: "/student",
+    items: [
+      { title: "Portal Siswa", href: "/student", icon: "LayoutDashboard", permission: "student.portal" },
+    ],
+  },
+  {
+    label: "Area Tutor",
+    href: "/tutor",
+    items: [
+      { title: "Portal Tutor", href: "/tutor", icon: "Users", permission: "tutor.portal" },
+    ],
+  },
+  {
     label: "Akademik Bimbel",
     href: "/students",
     items: [
@@ -33,6 +48,7 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
       { title: "Kelas", href: "/classes", icon: "Component", permission: "classes.read" },
       { title: "Pendaftaran", href: "/enrollments", icon: "Files", permission: "enrollments.read" },
       { title: "Absensi Siswa", href: "/attendance", icon: "Activity", permission: "attendance.read" },
+      { title: "Penjadwalan", href: "/schedules", icon: "CalendarDays", permission: "schedules.read" },
     ],
   },
   {
@@ -91,12 +107,14 @@ export const NAVIGATION_GROUPS: NavGroup[] = [
         title: "Komponen UI",
         href: "/components",
         icon: "Component",
+        permission: "dashboard.view",
         badge: "Kit",
       },
       {
         title: "Contoh Halaman",
         href: "/pages",
         icon: "Files",
+        permission: "dashboard.view",
         badge: "Demo",
       },
       {

@@ -8,9 +8,9 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useToast } from "@/components/providers/toast-provider";
 import { apiFetch } from "@/lib/api";
 
-type Field = { key: string; label: string; type?: "text" | "number" | "date" | "select"; required?: boolean; defaultValue?: string; options?: { value: string; label: string }[]; relation?: string };
+type Field = { key: string; label: string; type?: "text" | "number" | "date" | "time" | "select"; required?: boolean; defaultValue?: string; options?: { value: string; label: string }[]; relation?: string };
 type Row = Record<string, unknown> & { id: string; createdAt: string };
-type Props = { module: "students" | "tutors" | "courses" | "classes" | "enrollments"; title: string; description: string; fields: Field[]; columns: { key: string; label: string }[] };
+type Props = { module: "students" | "tutors" | "courses" | "classes" | "enrollments" | "schedules"; title: string; description: string; fields: Field[]; columns: { key: string; label: string }[] };
 
 export function BimbelCrudPage({ module, title, description, fields, columns }: Props) {
   const { can } = useAuth();
@@ -86,6 +86,7 @@ export function BimbelCrudPage({ module, title, description, fields, columns }: 
     ...columns.map(({ key, label }) => ({ key, header: label, render: (row: Row) => {
       const value = row[key];
       if (value && typeof value === "object" && "name" in value) return String((value as { name: unknown }).name);
+      if (key === "dayOfWeek" && typeof value === "number") return ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][value] ?? "—";
       if (typeof value === "boolean") return value ? "Aktif" : "Tidak aktif";
       if (key.toLowerCase().includes("price") || key === "fee" || key === "discount") return value == null ? "—" : `Rp ${Number(value).toLocaleString("id-ID")}`;
       return value == null || value === "" ? "—" : String(value);

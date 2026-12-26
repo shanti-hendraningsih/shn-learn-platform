@@ -53,10 +53,13 @@ function LoginForm() {
       });
 
       const redirectTarget = searchParams.get("redirect");
-      const safeRedirect =
-        redirectTarget && redirectTarget.startsWith("/")
-          ? redirectTarget
-          : "/dashboard";
+      const safeRedirect = data.user.role.slug === "student"
+        ? "/student"
+        : data.user.role.slug === "tutor"
+          ? "/tutor"
+          : redirectTarget && redirectTarget.startsWith("/")
+            ? redirectTarget
+            : "/dashboard";
       router.replace(safeRedirect);
     } catch (err) {
       setError(
@@ -77,7 +80,7 @@ function LoginForm() {
       <CardHeader>
         <CardTitle className="text-xl">{t("Masuk ke Akun")}</CardTitle>
         <CardDescription>
-          {t("Gunakan email dan password terdaftar untuk mengakses panel admin.")}
+          {t("Masuk untuk melihat informasi belajar dan layanan bimbel.")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">

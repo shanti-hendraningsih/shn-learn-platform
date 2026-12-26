@@ -34,6 +34,12 @@ const modules = {
     required: ["code", "studentId", "classId", "fee"], unique: ["code"],
     include: { student: { select: { id: true, code: true, name: true } }, class: { select: { id: true, code: true, name: true } } },
   },
+  schedules: {
+    model: "schedule", permission: "schedules", searchable: ["room", "startTime", "endTime"],
+    fields: ["classId", "dayOfWeek", "startTime", "endTime", "room", "startDate", "endDate"],
+    required: ["classId", "dayOfWeek", "startTime", "endTime"], unique: [],
+    include: { class: { select: { id: true, code: true, name: true } } },
+  },
 } as const;
 
 type ModuleName = keyof typeof modules;
@@ -65,10 +71,10 @@ function cleanData(config: Config, value: unknown) {
       data[key] = number;
     }
   }
-  for (const key of ["capacity", "durationWeeks"]) {
+  for (const key of ["capacity", "durationWeeks", "dayOfWeek"]) {
     if (key in data) {
       const number = Number(data[key]);
-      if (!Number.isInteger(number) || number < 1) return null;
+      if (!Number.isInteger(number) || (key === "dayOfWeek" ? number < 0 || number > 6 : number < 1)) return null;
       data[key] = number;
     }
   }

@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma";
-import { requireAuth } from "../middleware/auth";
+import { requirePermission } from "../middleware/auth";
 import { asyncHandler } from "../utils/async-handler";
 
 export const dashboardRouter = Router();
 
 dashboardRouter.get(
   "/",
-  requireAuth,
+  requirePermission("dashboard.view"),
   asyncHandler(async (_req, res) => {
     const [
       totalUsers,
