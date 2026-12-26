@@ -1,0 +1,25 @@
+{
+  "name": "nextjs-express-admin-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "predev": "npm run build --workspace=@app/shared",
+    "dev": "concurrently -n BE,FE -c cyan,magenta \"npm run dev --workspace=@app/backend\" \"npm run dev --workspace=@app/frontend\"",
+    "dev:backend": "npm run build --workspace=@app/shared && npm run dev --workspace=@app/backend",
+    "dev:frontend": "npm run build --workspace=@app/shared && npm run dev --workspace=@app/frontend",
+    "build": "npm run build --workspace=@app/shared && npm run build --workspace=@app/backend && npm run build --workspace=@app/frontend",
+    "typecheck": "npm run build --workspace=@app/shared && npm run typecheck --workspace=@app/backend && npm run typecheck --workspace=@app/frontend",
+    "db:generate": "npm run db:generate --workspace=@app/backend",
+    "db:push": "npm run db:push --workspace=@app/backend",
+    "db:migrate": "npm run db:migrate --workspace=@app/backend",
+    "db:seed": "npm run db:seed --workspace=@app/backend",
+    "db:studio": "npm run db:studio --workspace=@app/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
