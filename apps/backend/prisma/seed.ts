@@ -4,6 +4,12 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 const PERMISSIONS = [
+  ...(["students", "tutors", "courses", "classes", "enrollments", "attendance"] as const).flatMap((module) => [
+    { key: `${module}.read`, name: `Lihat ${module}`, module, description: `Melihat data ${module}` },
+    { key: `${module}.create`, name: `Tambah ${module}`, module, description: `Menambahkan data ${module}` },
+    { key: `${module}.update`, name: `Ubah ${module}`, module, description: `Memperbarui data ${module}` },
+    { key: `${module}.delete`, name: `Hapus ${module}`, module, description: `Menghapus data ${module}` },
+  ]),
   {
     key: "dashboard.view",
     name: "Lihat Dashboard",
@@ -170,12 +176,16 @@ async function main() {
     "data.delete",
     "settings.read",
     "audit.read",
+    ...PERMISSIONS.filter((p) => ["students", "tutors", "courses", "classes", "enrollments", "attendance"].includes(p.module)).map((p) => p.key),
   ]);
   await assignPermissions(staffRole.id, [
     "dashboard.view",
     "data.read",
     "data.create",
     "data.update",
+    ...["students", "tutors", "courses", "classes", "enrollments"].flatMap((module) => [`${module}.read`, `${module}.create`, `${module}.update`]),
+    "attendance.read",
+    "attendance.update",
   ]);
 
   // 4. Seed Demo Users

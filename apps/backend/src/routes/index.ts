@@ -9,6 +9,8 @@ import { profileRouter } from "./profile.routes";
 import { rolesRouter } from "./roles.routes";
 import { settingsRouter } from "./settings.routes";
 import { usersRouter } from "./users.routes";
+import { bimbelRouter } from "./bimbel.routes";
+import { attendanceRouter } from "./attendance.routes";
 
 export const apiRouter = Router();
 
@@ -22,3 +24,5 @@ apiRouter.use("/permissions", permissionsRouter);
 apiRouter.use("/items", itemsRouter);
 apiRouter.use("/settings", settingsRouter);
 apiRouter.use("/audit-logs", auditLogsRouter);
+apiRouter.use("/bimbel", bimbelRouter);
+apiRouter.use("/bimbel/attendance", attendanceRouter);

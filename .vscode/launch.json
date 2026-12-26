@@ -1,0 +1,57 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Backend: Express API",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "dev:backend"
+            ],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PORT": "55009",
+                "FRONTEND_URL": "http://localhost:55010"
+            },
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Frontend: Next.js",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "dev:frontend"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Launch Chrome (localhost:55010)",
+            "type": "pwa-chrome",
+            "request": "launch",
+            "url": "http://localhost:55010",
+            "webRoot": "${workspaceFolder}/apps/frontend",
+            "preLaunchTask": "Frontend: Next.js dev server"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Full Stack (BE + FE + Browser)",
+            "configurations": [
+                "Backend: Express API",
+                "Launch Chrome (localhost:55010)"
+            ],
+            "stopAll": true
+        }
+    ]
+}

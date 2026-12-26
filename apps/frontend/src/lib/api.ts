@@ -2,7 +2,7 @@ import { clearAccessToken, getAccessToken } from "./auth-storage";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ||
-  "http://localhost:4000/api";
+  "http://localhost:55009/api";
 
 export class ApiError extends Error {
   status: number;

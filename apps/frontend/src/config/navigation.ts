@@ -24,6 +24,18 @@ export interface NavGroup {
 
 export const NAVIGATION_GROUPS: NavGroup[] = [
   {
+    label: "Akademik Bimbel",
+    href: "/students",
+    items: [
+      { title: "Siswa", href: "/students", icon: "Users", permission: "students.read" },
+      { title: "Tutor", href: "/tutors", icon: "Users", permission: "tutors.read" },
+      { title: "Program Belajar", href: "/courses", icon: "Database", permission: "courses.read" },
+      { title: "Kelas", href: "/classes", icon: "Component", permission: "classes.read" },
+      { title: "Pendaftaran", href: "/enrollments", icon: "Files", permission: "enrollments.read" },
+      { title: "Absensi Siswa", href: "/attendance", icon: "Activity", permission: "attendance.read" },
+    ],
+  },
+  {
     label: "Utama",
     href: "/dashboard",
     items: [
